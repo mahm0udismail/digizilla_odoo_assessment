@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main Menu -->
+        <menuitem id="menu_digizilla_root"
+                  name="Digizilla"
+                  groups="group_digizilla_user"
+                  sequence="10"/>
+
+        <!-- Digizilla Submenu -->
+        <menuitem id="menu_digizilla"
+                  name="Digizilla"
+                  parent="menu_digizilla_root"
+                  action="action_digizilla"
+                  sequence="10"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_digizilla_config"
+                  name="Configuration"
+                  parent="menu_digizilla_root"
+                  sequence="100"/>
+
+        <!-- Tags Menu -->
+        <menuitem id="menu_digizilla_tags"
+                  name="Tags"
+                  parent="menu_digizilla_config"
+                  action="action_digizilla_tag"
+                  sequence="10"/>
+    </data>
+</odoo>

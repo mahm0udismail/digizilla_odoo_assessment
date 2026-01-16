@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="digizilla_addon.FormView.Buttons" t-inherit="web.FormView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_form_button_create')]" position="replace">
+        </xpath>
+    </t>
+</templates>

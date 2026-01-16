@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_digizilla_digizilla_user,access.digizilla.digizilla.user,model_digizilla_digizilla,group_digizilla_user,1,1,1,1
+access_digizilla_tag_user,access.digizilla.tag.user,model_digizilla_tag,group_digizilla_user,1,1,1,1

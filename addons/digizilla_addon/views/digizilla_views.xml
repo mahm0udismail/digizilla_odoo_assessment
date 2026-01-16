@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_digizilla_form" model="ir.ui.view">
+        <field name="name">digizilla.form</field>
+        <field name="model">digizilla.digizilla</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form string="Digizilla Customer" js_class="digizilla_form">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Customer Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Personal Information">
+                            <field name="gender" widget="radio" options="{'horizontal': true}"/>
+                            <field name="birth_date"/>
+                            <field name="age" widget="float"/>
+                        </group>
+                        <group string="Customer Details">
+                            <field name="country_id" options="{'no_create': True}"/>
+                            <field name="customer_id" options="{'no_create': True}"/>
+                            <field name="no_of_sales_orders" widget="float"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Enter notes here..."/>
+                        </page>
+                        <page string="Comments" name="comments">
+                            <field name="comments" placeholder="Enter comments here..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_digizilla_list" model="ir.ui.view">
+        <field name="name">digizilla.list</field>
+        <field name="model">digizilla.digizilla</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <list string="Digizilla Customers">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="birth_date"/>
+                <field name="customer_id"/>
+                <field name="country_id" optional="hide"/>
+                <field name="gender" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_digizilla_kanban" model="ir.ui.view">
+        <field name="name">digizilla.kanban</field>
+        <field name="model">digizilla.digizilla</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="tag_ids"/>
+                <field name="customer_id"/>
+                <field name="no_of_sales_orders"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div><strong>Age:</strong> <field name="age"/> years</div>
+                                <div><strong>Customer:</strong> <field name="customer_id"/></div>
+                                <div><strong>Sales Orders:</strong> <field name="no_of_sales_orders"/></div>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_digizilla_pivot" model="ir.ui.view">
+        <field name="name">digizilla.pivot</field>
+        <field name="model">digizilla.digizilla</field>
+        <field name="arch" type="xml">
+            <pivot string="Digizilla Analysis">
+                <field name="country_id" type="row"/>
+                <field name="gender" type="col"/>
+                <field name="no_of_sales_orders" type="measure"/>
+                <field name="age" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_digizilla_search" model="ir.ui.view">
+        <field name="name">digizilla.search</field>
+        <field name="model">digizilla.digizilla</field>
+        <field name="arch" type="xml">
+            <search string="Search Digizilla">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="country_id"/>
+                <separator/>
+                <filter string="Male" name="male" domain="[('gender', '=', 'male')]"/>
+                <filter string="Female" name="female" domain="[('gender', '=', 'female')]"/>
+                <separator/>
+                <group string="Group By">
+                    <filter string="Gender" name="group_gender" context="{'group_by': 'gender'}"/>
+                    <filter string="Country" name="group_country" context="{'group_by': 'country_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action with Pivot View -->
+    <record id="action_digizilla" model="ir.actions.act_window">
+        <field name="name">Digizilla Customers</field>
+        <field name="res_model">digizilla.digizilla</field>
+        <field name="view_mode">list,kanban,form,pivot</field>
+        <field name="search_view_id" ref="view_digizilla_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Digizilla record
+            </p>
+        </field>
+    </record>
+
+    <!-- Tag List View -->
+    <record id="view_digizilla_tag_list" model="ir.ui.view">
+        <field name="name">digizilla.tag.list</field>
+        <field name="model">digizilla.tag</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <list string="Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Tag Form View -->
+    <record id="view_digizilla_tag_form" model="ir.ui.view">
+        <field name="name">digizilla.tag.form</field>
+        <field name="model">digizilla.tag</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form string="Tag">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color_picker"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tag Action -->
+    <record id="action_digizilla_tag" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">digizilla.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

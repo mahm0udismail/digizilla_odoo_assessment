@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: odoo
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - odoo_filestore:/var/lib/odoo/filestore
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    command: >
+      bash -c "
+      chown -R odoo:odoo /var/lib/odoo/filestore &&
+      exec /entrypoint.sh odoo
+      "
+    user: root
+
+volumes:
+  postgres_data:
+  odoo_filestore:
